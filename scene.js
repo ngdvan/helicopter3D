@@ -11,11 +11,23 @@ const sun=new T.DirectionalLight(0xfff9eb,2.1)
 sun.position.set(-4,8,6)
 scene.add(sun)
 let yaw=0,pitch=.47,zoom=1,span=1
+const trail=document.querySelector('#trail')
+const shadow=document.querySelector('#shadow')
+let flight=null
 function draw(){
+ if(!view.clientHeight)return
  const aspect=view.clientWidth/view.clientHeight
- const h=span*Math.max(1,1.58/aspect)/zoom
+ const h=flight?length*3.7:span*Math.max(1,1.58/aspect)/zoom
  Object.assign(camera,{left:-h*aspect,right:h*aspect,top:h,bottom:-h})
- camera.position.set(0,12*Math.sin(pitch),12*Math.cos(pitch))
+ const tilt=flight ? .18 : pitch
+ if(flight){
+  // Project the bottom of the fuselage onto the same 20–83% range as the ruler.
+  const {x,p}=flight
+  rotor.position.set(x*2*h*aspect,((.6-1.26*p)*h)/Math.cos(tilt)+body,0)
+  shadow.style.left=(50+100*x)+'%'
+  shadow.style.opacity=.25+.75*p**3
+ }
+ camera.position.set(0,12*Math.sin(tilt),12*Math.cos(tilt))
  camera.lookAt(0,0,0)
  camera.updateProjectionMatrix()
  renderer.render(scene,camera)
@@ -38,6 +50,10 @@ let length,body
 export function build({size,wing,clips}){
  rotor.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})
  rotor.clear()
+ flight=null
+ view.classList.remove('flight')
+ trail.setAttribute('points','')
+ shadow.removeAttribute('style')
  length=size/4
  const width=length/2,blade=length*wing/8
  body=length-blade
@@ -71,10 +87,22 @@ export function build({size,wing,clips}){
  }
  draw()
 }
-export function fly(progress,angle){
- rotor.position.y=body*.36-span*.24*progress
- rotor.rotation.y=yaw-.99+angle
- rotor.rotation.z=.06*Math.sin(angle)
+export function fly(p,angle,t){
+ if(!flight){
+  view.classList.add('flight')
+  flight={phase:Math.random()*Math.PI*2,drift:Math.random()*.18-.09,points:[]}
+ }
+ const {phase,drift,points}=flight
+ const sway=phase+t*3.2
+ const x=drift*p+.042*(1-Math.exp(-3*t))*Math.sin(sway)
+ Object.assign(flight,{x,p})
+ if(!points.length || p>flight.last+.005 || p===1){
+  points.push(`${50+100*x},${20+63*p}`)
+  trail.setAttribute('points',points.join(' '))
+  flight.last=p
+ }
+ const wobble=(.04+.16*Math.exp(-3*t))*Math.min(1,(1-p)*15)
+ rotor.rotation.set(wobble*Math.sin(angle),yaw-.99+angle,wobble*Math.cos(sway),'ZXY')
  draw()
 }
 canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
