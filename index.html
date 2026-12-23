@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RotorLab · Paper helicopter experiment</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><strong><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#008677" d="M1 8L35 2 21 34l-5-14z"/><path fill="#89e0cc" d="M1 8l15 12L35 2 12 14z"/><path fill="#004d48" d="M16 20l-4 8 1-11L35 2z"/></svg>RotorLab</strong>
+<nav><button class="active">Experiment</button><button>Analysis</button><button>Notebook</button></nav>
+<button id="help">ⓘ &nbsp; Lab guide</button></div></header>
+<main class="wrap">
+<section>
+<h1>Paper helicopter</h1><p>Customize your design and test how long it stays in the air.</p>
+<div class="layout">
+<article id="stage">
+<div id="view"><span id="status" role="status">Ready</span><div id="tools"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Reset camera">⟲</button></div>
+<div id="scale"></div><div id="shadow"></div><small>↔ &nbsp; Drag to rotate</small></div>
+<footer></footer>
+</article>
+<article class="panel"><div class="row"><h2>Design settings</h2><button id="reset">↺ &nbsp;Reset</button></div>
+<fieldset id="controls"></fieldset>
+<button class="primary" id="drop">▶ &nbsp; Run drop</button>
+<button id="batch">Run 3 trials</button></article>
+</div>
+<article class="panel log"><div class="row"><h2>Trial log <span id="count"></span></h2><div><button id="csv">↓ &nbsp;Export CSV</button> <button id="clear">Clear</button></div></div><div id="table"></div></article>
+</section>
+<section hidden><h1>Flight analysis</h1><p>Compare repeated drops of identical designs. All times are simulated.</p>
+<article class="panel"><h2>Mean flight time (s)</h2><p>Each bar represents one setup. SD is the sample standard deviation.</p><div id="chart"></div></article>
+<article class="panel"><h2>Factorial experiment</h2><p>Test 2 × 4 and 8 × 16 inch sheets with wing fractions of 3/8 and 5/8, plus a 4 × 8 sheet at 4/8. Three repeats per design, shuffled. Paper weight, clips and height stay at your current settings.</p>
+<button id="plan">Simulate 15 drops</button><div id="effects"></div></article></section>
+<section hidden><h1>Lab notebook</h1><p>Saved in this browser. Download your notes and measurements before leaving a shared computer.</p><article class="panel" id="notes"></article></section>
+</main>
+<dialog><button style="float:right" id="close">Close</button><h2>Lab guide</h2>
+<h3>What keeps a helicopter airborne longer?</h3>
+<p>Write a prediction in Notebook. Choose a paper size (width × length in inches). The wing fraction is the part of the sheet length cut into two blades. Fold the lower body into thirds and add clips at its base.</p>
+<p>Change one setting at a time. Run three trials per design, then open Analysis. For a two-factor study, simulate the randomized set there. Compare the differences between means with the variation within each design.</p>
+<h3>What does the model assume?</h3><p>Gravity accelerates the paper from rest. Quadratic air drag increases as the blades spin up. Mass comes from the full sheet and 0.45 g per clip. Small random drag and release variations mimic imperfect folds and handling. The camera follows the flight at a compressed distance.</p>
+<p>These are illustrative predictions with uncalibrated drag and spin parameters. Test a real paper model and describe any differences. The center sheet is a geometric midpoint in size.</p></dialog>
+<script type="module" src="lab.js"></script></html>
